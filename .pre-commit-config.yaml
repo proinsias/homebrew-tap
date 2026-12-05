@@ -82,7 +82,7 @@ repos:
       - id: check-json
 
   - repo: https://github.com/sirosen/check-jsonschema
-    rev: "0.39.0"
+    rev: "0.40.0"
     hooks:
       # json schema validation
       - id: check-github-actions
@@ -92,12 +92,12 @@ repos:
   # Shell
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
 
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       - id:
           shellcheck
