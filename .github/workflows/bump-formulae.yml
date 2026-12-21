@@ -30,6 +30,13 @@ jobs:
           restore-keys: |
             brew-cache-${{ runner.os }}-
 
+      # `brew bump` commits each formula update before pushing it, and the runner has no git identity,
+      # so without this every run that finds an outdated formula fails with "empty ident name".
+      - name: Configure git identity
+        uses: Homebrew/actions/git-user-config@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        with:
+          username: github-actions[bot]
+
       - name: brew bump --open-pr
         run: brew bump --tap=proinsias/tap --open-pr --no-fork
         env:
