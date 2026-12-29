@@ -57,7 +57,11 @@ jobs:
     name: Audit, install, and test (${{ matrix.formula }})
     needs: detect-changes
     if: needs.detect-changes.outputs.formulae != '[]'
-    runs-on: macos-latest
+    # Every formula here is a portable npm, cargo or shell package, so Linux
+    # is a fair test. GitHub's macOS arm64 runners are often short of
+    # capacity, and jobs queued for them were cancelled unstarted
+    # ("not acquired by Runner of type hosted"), failing the run.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -76,7 +80,7 @@ jobs:
       - name: Cache Homebrew downloads
         uses: actions/cache@v6
         with:
-          path: ~/Library/Caches/Homebrew
+          path: ~/.cache/Homebrew
           key: brew-cache-${{ runner.os }}-${{ hashFiles('Formula/*.rb') }}
           restore-keys: |
             brew-cache-${{ runner.os }}-
